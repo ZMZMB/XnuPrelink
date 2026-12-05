@@ -1,0 +1,22 @@
+{
+ "inputs": {
+  "kernelcache_sha256": "9bd1028796b0baa12922ab44fda1805b11595981338288c7881c669238d352e5",
+  "native_sha256": "65a270c79a690e72626eb294ec55985d7ae7374fa6e22979570d27b0be47d404",
+  "entry": "com.apple.kernel"
+ },
+ "functions": [
+  {
+   "original": "0xfffffff0082da15c",
+   "original_sha256": "0d71ff589db37e1193197f1ba1d08abc0202825fb6703688baf00bff60882a89",
+   "native_symbol": "_bdevsw_add",
+   "evidence": "IOStorageFamily/apfs/mdevadd call site: 24-slot bdevsw table, entry 0x38, memcmp against zero template, negative index allocates a free slot; native mdevadd calls _bdevsw_add at the identical sequence."
+  },
+  {
+   "original": "0xfffffff0083efdac",
+   "original_sha256": "744ae34992ec4cef3e0d72604a593b050d51dea0dbef28e654bfc27b9d4984cc",
+   "native_symbol": "__ZN12IOUserClient19setAsyncReference64EPyP8ipc_portyy",
+   "evidence": "GPU kext call site: bti c; ldr x8,[x0]; and #3; orr x1; stp x8,x2,[x0]; str x3,[x0,#0x10]; ret - exactly IOUserClient::setAsyncReference64 body in the native kernel."
+  }
+ ],
+ "data": []
+}
